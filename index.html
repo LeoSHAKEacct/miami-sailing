@@ -33,4 +33,194 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 h1{font-size:clamp(38px,8vw,76px);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;max-width:12ch}
 .hero p{max-width:34ch;font-size:21px;margin:0 0 22px}
 .hero .in{z-index:1}
-@keyf
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.15) translate(-1.5%,-1%)}}
+#bg{position:fixed;inset:0;z-index:-1;background:#0d2b3a}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,30,.45),rgba(6,20,30,.1) 70%)}
+.bgi{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease;animation:kb 20s ease-in-out infinite alternate}
+.bgi.on{opacity:1}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+section>.wrap{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:34px 30px}
+.gap{min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.55);padding:0 20px}
+.gap>div{text-align:center}
+.gap p{font:800 clamp(32px,7vw,72px)/1.03 'Bricolage Grotesque',system-ui,sans-serif;max-width:14ch;margin:0;letter-spacing:-.02em}
+footer{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.bgi{animation:none}.bgi{transition:none}html{scroll-behavior:auto}}
+/* sections */
+section{padding:64px 0}
+h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:17px}
+/* planner */
+.plan{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:760px){.plan{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:600 16px 'Bricolage Grotesque',sans-serif;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}
+.chips label{border:1.5px solid var(--line);border-radius:99px;padding:7px 15px;cursor:pointer;font-size:15px;background:var(--card)}
+.chips input:checked+label{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chips input:focus-visible+label{outline:3px solid var(--sun)}
+#res h3{font-size:26px;margin:0 0 4px}
+#res .tag{color:var(--sea);font:600 15px 'Bricolage Grotesque',sans-serif;margin:0 0 10px}
+#res ul{padding-left:20px;margin:10px 0 18px;color:var(--mut)}
+/* fleet tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.boat{display:grid;gap:22px;grid-template-columns:1fr 1.2fr;align-items:center}
+@media(max-width:760px){.boat{grid-template-columns:1fr}}
+.boat svg{width:100%;height:auto;border-radius:12px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px;margin:14px 0}
+.specs dt{color:var(--mut)}.specs dd{margin:0;font-weight:600}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{color:var(--mut);margin:8px 0 0}
+.deep>.wrap{background:rgba(13,43,58,.9);color:#e6f1f4}
+.deep .lead,.deep a{color:#a9d3dd}
+q{quotes:"“" "”"}
+footer{padding:30px 0 50px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:11px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-bottom:12px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+<div class="bgi on" style="background-image:url(images/bg01.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg02.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg03.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg04.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg05.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg06.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg07.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg08.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg09.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg10.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg11.jpg)"></div>
+<div class="bgi" style="background-image:url(images/bg12.jpg)"></div></div>
+<header class="top"><nav class="nav" aria-label="Main">
+<b>Miami Sailing</b>
+<div><a href="#plan">Plan a sail</a><a href="#fleet">Fleet</a><a href="#why">Why us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+</nav></header>
+
+<main>
+<div class="hero" id="hero" data-bg="0">
+<div class="wrap in">
+<h1>Real sailing on Biscayne Bay</h1>
+<p>Private charters out of Coconut Grove. Sails up, family-run since 2001.</p>
+<a class="btn" href="#plan">Plan your sail</a>
+</div>
+</div>
+
+<div class="gap" data-bg="1"><p>Sails open. Always.</p></div>
+<section id="plan" data-bg="2"><div class="wrap">
+<h2>Plan your charter</h2>
+<p class="lead">Every sail is private and priced to your request, so tell us a little and we’ll point you to the right boat and draft the email for you.</p>
+<div class="plan">
+<form id="pf" onsubmit="return false">
+<fieldset><legend>How many guests?</legend><div class="chips" id="g"></div></fieldset>
+<fieldset><legend>What’s the occasion?</legend><div class="chips" id="o"></div></fieldset>
+<fieldset><legend>How long?</legend><div class="chips" id="d"></div></fieldset>
+<fieldset><legend>Priority</legend><div class="chips" id="p"></div></fieldset>
+</form>
+<div class="card" id="res" aria-live="polite"></div>
+</div>
+</div></section>
+
+<div class="gap" data-bg="3"><p>Warm water. Calm bay.</p></div>
+<section id="fleet" data-bg="4" style="padding-top:0"><div class="wrap">
+<h2>Our fleet</h2>
+<p class="lead">Two boats of our own, kept in marina slips and cleaned before every sail. If one needs a repair, we can often swap in the other.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="card boat" id="bp" role="tabpanel"></div>
+</div></section>
+
+<div class="gap" data-bg="5"><p>It’s your boat for the day.</p></div>
+<section id="why" data-bg="6" class="deep"><div class="wrap">
+<h2>Why people sail with us</h2>
+<p class="lead">Straight answers, no brokers, no stock photos.</p>
+<div class="grid" style="color:#0d2b3a">
+<div class="card"><h3>Sails actually open</h3><p>Many rides are motor only. We raise sails as soon as the channel allows.</p></div>
+<div class="card"><h3>You deal with the owners</h3><p>Reservations are in writing and the photos are of the real boats.</p></div>
+<div class="card"><h3>Licensed captains</h3><p>U.S. Coast Guard licensed, chosen for experience and manners.</p></div>
+<div class="card"><h3>Included</h3><p>Fuel, crew fees and a cooler of cold drinks. Pets are welcome.</p></div>
+</div>
+</div></section>
+
+<div class="gap" data-bg="7"><p>No experience needed.</p></div>
+<section id="faq" data-bg="8"><div class="wrap" style="max-width:760px">
+<h2>Good to know</h2>
+<details><summary>Why do you recommend at least 4 hours?</summary><p>Leaving the marina and motoring the channel can take 10 to 30 minutes each way. A 4 hour half day leaves real time under sail and a swim stop.</p></details>
+<details><summary>Do I need sailing experience?</summary><p>No. The crew handles everything. If you’d like to take the helm or learn, just say so. Lessons are available on the 40 foot boats.</p></details>
+<details><summary>Are rides shared with other guests?</summary><p>Never. Every charter is for one private group.</p></details>
+<details><summary>Why no prices online?</summary><p>Each sail is customized by boat, date, length and extras. Send your date and group size and we’ll reply with current options.</p></details>
+<details><summary>What if I’m on a budget?</summary><p>Tell us your total budget up front and we’ll suggest a simpler private sail on a 40 foot class boat.</p></details>
+<details><summary>How far ahead should I book?</summary><p>As early as you can. Crew and boats are limited, and last-minute days depend on captain availability.</p></details>
+</div></section>
+
+<div class="gap" data-bg="9"><p>Stay for the sunset.</p></div>
+<section id="contact" data-bg="10" style="padding-top:0"><div class="wrap" style="max-width:760px">
+<h2>Ask for a quote</h2>
+<p class="lead">Email is best. Call or text 786-423-3131 between 9 AM and 11 PM ET. Hablamos español. International callers can use WhatsApp.</p>
+<input type="text" id="cn" placeholder="Your name" aria-label="Your name">
+<input type="text" id="cd" placeholder="Date and time you have in mind" aria-label="Date">
+<textarea id="cm" rows="4" placeholder="Anything else? (the plan above fills this in)" aria-label="Message"></textarea>
+<a class="btn" id="send" href="#">Open email draft</a>
+<p style="color:var(--mut);font-size:15px">This opens your email app addressed to MiamiSailing.net@gmail.com.</p>
+</div></section>
+<div class="gap" data-bg="11"><div><p>Come sail with us.</p><p style="font:400 20px/1.5 Newsreader,serif;margin:16px auto 22px;max-width:30ch;letter-spacing:0">Call or text 786-423-3131, or send us your date.</p><a class="btn" href="#contact">Ask for a quote</a></div></div>
+</main>
+<footer><div class="wrap">Miami Sailing, Coconut Grove, Miami, Florida. Private sailboat charters since 2001. Coast Guard licensed captains. Redesign concept of miamisailing.net.</div></footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var BOATS={
+vogue:{n:'Vogue',t:'Beneteau Oceanis 42, center cockpit',max:8,from:'Coconut Grove',c:'#fff',h:'#1d3b6e',d:['Relaxed aft deck with bean chairs','Our standard day sail boat','Best for couples and small groups'],note:'Dining sails for two and overnights may be available. Ask us.'},
+wind:{n:'Wind Runner',t:'Beneteau Oceanis 461 (47 ft), aft cockpit',max:12,from:'Coconut Grove',c:'#fff',h:'#1b5fa8',d:['Our flagship for premium and dining sails','Blue hull, comfortable for up to 12','Used for private dinner cruises'],note:'The most customized, highest-service option.'},
+leo:{n:'Leopard 4600',t:'46 ft catamaran, 4 cabins',max:12,from:'Key Biscayne',c:'#f4f4f4',h:'#e8eef2',d:['Room for 12 on a day sail, 6 overnight','Bareboat agreement with crew hired separately','Can be moved to Coconut Grove (docking fees apply)'],note:'A high-end option, not for a tight budget.'}};
+function mk(id,name,opts){var h='';opts.forEach(function(o,i){h+='<input type="radio" name="'+name+'" id="'+name+i+'" value="'+o+'"'+(i==0?' checked':'')+'><label for="'+name+i+'">'+o+'</label>'});$(id).innerHTML=h}
+mk('g','g',['2','3-6','7-8','9-12']);
+mk('o','o',['Just a great day','Sunset','Dinner for two','Proposal','Bachelorette / party','Corporate']);
+mk('d','d',['Half day (4 hrs)','Full day','Sunset (2-3 hrs)']);
+mk('p','p',['Best value','Premium service']);
+function val(n){return document.querySelector('input[name='+n+']:checked').value}
+function plan(){
+var g=val('g'),o=val('o'),d=val('d'),p=val('p'),k,why=[];
+var big=(g=='9-12'),mid=(g=='7-8');
+if(big){k='wind';why.push('Wind Runner and the Leopard are the boats that fit more than 8 guests.')}
+else if(o=='Dinner for two'||o=='Proposal'||p=='Premium service'){k='wind';why.push('Our flagship is set up for dinners, proposals and premium service.')}
+else if(mid){k='wind';why.push('Vogue tops out at 8, so Wind Runner gives you comfortable room.')}
+else{k='vogue';why.push('Vogue is our standard private day sail, ideal for small groups.')}
+if(o=='Corporate'&&!big)why.push('For team regattas we can run multiple boats, 6 people each.');
+if(o=='Sunset'||d.indexOf('Sunset')==0)why.push('Sunset sails run about 2-3 hours. For true sailing, a 4 hour half day is what we recommend.');
+if(d.indexOf('Half')==0)why.push('A half day is our most popular length and has time for a swim stop.');
+if(o=='Dinner for two')why.push('Private dining sails need extra preparation. This is our most luxurious package.');
+if(p=='Best value'&&!big)why.push('On a budget? Tell us your total and we’ll look at simpler 40 ft options.');
+var b=BOATS[k];
+var msg='Hello Miami Sailing,\n\nI’d like a quote for a private charter.\nGuests: '+g+'\nOccasion: '+o+'\nLength: '+d+'\nPreference: '+p+'\nBoat of interest: '+b.n+'\n\nThank you!';
+$('res').innerHTML='<p class="tag">Our suggestion</p><h3>'+b.n+'</h3><p>'+b.t+'</p><ul>'+why.map(function(w){return'<li>'+w+'</li>'}).join('')+'</ul><button class="btn" id="use">Use this in my quote request</button>';
+$('use').onclick=function(){$('cm').value=msg;upd();$('contact').scrollIntoView()};
+}
+document.getElementById('pf').addEventListener('change',plan);plan();
+function boatSvg(b){return '<svg viewBox="0 0 400 240" role="img" aria-label="Illustration of '+b.n+'"><rect width="400" height="240" fill="#bfe3ee"/><circle cx="320" cy="60" r="26" fill="#ffe7a8"/><path d="M0 170 Q50 158 100 170 T200 170 T300 170 T400 170 V240H0Z" fill="#14697c"/><path d="M205 150V40L280 140Z" fill="#fff"/><path d="M198 150V65L145 140Z" fill="#f2f6f7"/><path d="M130 152H300L282 182H146Z" fill="'+b.h+'" stroke="#9bb6bf"/></svg>'}
+function show(k){var b=BOATS[k];
+Array.prototype.forEach.call($('tabs').children,function(t){t.setAttribute('aria-selected',t.dataset.k==k)});
+$('bp').innerHTML=boatSvg(b)+'<div><h3 style="margin:0;font-size:26px">'+b.n+'</h3><p style="margin:0 0 6px">'+b.t+'</p><dl class="specs"><dt>Guests</dt><dd>Up to '+b.max+'</dd><dt>Departs</dt><dd>'+b.from+'</dd></dl><ul style="padding-left:20px;margin:0 0 10px;color:var(--mut)">'+b.d.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><p>'+b.note+'</p></div>'}
+Object.keys(BOATS).forEach(function(k){var t=document.createElement('button');t.textContent=BOATS[k].n;t.dataset.k=k;t.setAttribute('role','tab');t.onclick=function(){show(k)};$('tabs').appendChild(t)});
+show('wind');
+
+/* scroll-linked background */
+var BG=[].slice.call(document.querySelectorAll('.bgi'));
+function setBg(n){BG.forEach(function(d,i){d.classList.toggle('on',i==n)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setBg(+e.target.dataset.bg)})},{rootMargin:'-45% 0px -45% 0px'});
+[].forEach.call(document.querySelectorAll('[data-bg]'),function(e){io.observe(e)});
+/* email */
+function upd(){var s='Sailing charter inquiry'+($('cn').value?' from '+$('cn').value:'');
+var body=($('cd').value?'Date: '+$('cd').value+'\n\n':'')+$('cm').value;
+$('send').href='mailto:MiamiSailing.net@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body)}
+['cn','cd','cm'].forEach(function(i){$(i).oninput=upd});upd();
+</script>
+</body>
+</html>
